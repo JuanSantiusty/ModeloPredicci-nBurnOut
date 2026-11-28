@@ -1,0 +1,287 @@
+{
+  "modelo": "LR sin estrés",
+  "variante": "A (sin Stress_Level)",
+  "n_variables": 61,
+  "regla_decision": "umbral estándar (clase de mayor probabilidad)",
+  "registros": {
+    "train": 35000,
+    "val": 7500,
+    "test": 7500
+  },
+  "distribucion_clases_test": {
+    "Low": 3805,
+    "Moderate": 2217,
+    "High": 1478
+  },
+  "metricas_validacion": [
+    {
+      "index": "RF sin estrés",
+      "f1_macro": 0.7927126148,
+      "recall_high": 0.8051420839,
+      "precision_high": 0.8013468013,
+      "balanced_acc": 0.7970072377,
+      "accuracy": 0.8068,
+      "roc_auc": 0.9400116335,
+      "segundos_entrenar": 15.657412529
+    },
+    {
+      "index": "RF con estrés",
+      "f1_macro": 0.7929866577,
+      "recall_high": 0.8051420839,
+      "precision_high": 0.8029689609,
+      "balanced_acc": 0.7981261352,
+      "accuracy": 0.8057333333,
+      "roc_auc": 0.9397179341,
+      "segundos_entrenar": 20.6821026802
+    },
+    {
+      "index": "LR sin estrés",
+      "f1_macro": 0.792912757,
+      "recall_high": 0.8193504736,
+      "precision_high": 0.7930582842,
+      "balanced_acc": 0.798559868,
+      "accuracy": 0.8073333333,
+      "roc_auc": 0.9398870146,
+      "segundos_entrenar": 4.57726717
+    }
+  ],
+  "metricas_test": [
+    {
+      "index": "RF sin estrés",
+      "f1_macro": 0.7984676742,
+      "recall_high": 0.8308525034,
+      "precision_high": 0.7984395319,
+      "balanced_acc": 0.805528893,
+      "accuracy": 0.8109333333,
+      "roc_auc": 0.9428916695
+    },
+    {
+      "index": "RF con estrés",
+      "f1_macro": 0.7974031721,
+      "recall_high": 0.8234100135,
+      "precision_high": 0.7996057819,
+      "balanced_acc": 0.8049945164,
+      "accuracy": 0.8088,
+      "roc_auc": 0.9427588552
+    },
+    {
+      "index": "LR sin estrés",
+      "f1_macro": 0.7937617023,
+      "recall_high": 0.8410013532,
+      "precision_high": 0.7852179406,
+      "balanced_acc": 0.802070154,
+      "accuracy": 0.8072,
+      "roc_auc": 0.9428397456
+    }
+  ],
+  "por_clase_test": {
+    "Low": {
+      "precision": 0.9201030927835051,
+      "recall": 0.8444152431011827,
+      "f1-score": 0.8806358777579827,
+      "support": 3805.0
+    },
+    "Moderate": {
+      "precision": 0.6589690721649485,
+      "recall": 0.7207938655841227,
+      "f1-score": 0.6884963377854373,
+      "support": 2217.0
+    },
+    "High": {
+      "precision": 0.7852179406190777,
+      "recall": 0.8410013531799729,
+      "f1-score": 0.8121528912120222,
+      "support": 1478.0
+    }
+  },
+  "matriz_confusion_test": [
+    [
+      3213,
+      592,
+      0
+    ],
+    [
+      279,
+      1598,
+      340
+    ],
+    [
+      0,
+      235,
+      1243
+    ]
+  ],
+  "ic95_f1_macro_test": [
+    0.7845605016721164,
+    0.8029144926920458
+  ],
+  "ic95_recall_high_test": [
+    0.8219145296168181,
+    0.8584918174347526
+  ],
+  "criterios": [
+    {
+      "criterio": "F1 macro",
+      "meta": ">= 0.75",
+      "resultado": 0.794,
+      "cumple": true
+    },
+    {
+      "criterio": "Recall de High",
+      "meta": ">= 0.8",
+      "resultado": 0.841,
+      "cumple": true
+    },
+    {
+      "criterio": "Recall mínimo entre clases",
+      "meta": ">= 0.7",
+      "resultado": 0.721,
+      "cumple": true
+    }
+  ],
+  "comparacion_bootstrap_val": [
+    {
+      "index": "RF sin estrés − LR sin estrés",
+      "diferencia media F1 macro": -0.0001965762,
+      "IC95% inferior": -0.0045745601,
+      "IC95% superior": 0.0041747361
+    },
+    {
+      "index": "RF con estrés − RF sin estrés",
+      "diferencia media F1 macro": 0.0001965931,
+      "IC95% inferior": -0.0037219166,
+      "IC95% superior": 0.0043534836
+    }
+  ],
+  "umbrales_val": [
+    {
+      "umbral": "estándar",
+      "recall_high": 0.8193504736,
+      "precision_high": 0.7930582842,
+      "f1_macro": 0.792912757,
+      "recall_min_clase": 0.7266576455,
+      "falsas_alarmas_High": 316
+    },
+    {
+      "umbral": 0.5,
+      "recall_high": 0.8193504736,
+      "precision_high": 0.7930582842,
+      "f1_macro": 0.792912757,
+      "recall_min_clase": 0.7266576455,
+      "falsas_alarmas_High": 316
+    },
+    {
+      "umbral": 0.45,
+      "recall_high": 0.8410013532,
+      "precision_high": 0.7720496894,
+      "f1_macro": 0.7893496938,
+      "recall_min_clase": 0.7036535859,
+      "falsas_alarmas_High": 367
+    },
+    {
+      "umbral": 0.4,
+      "recall_high": 0.8660351827,
+      "precision_high": 0.753828033,
+      "f1_macro": 0.786559227,
+      "recall_min_clase": 0.6806495264,
+      "falsas_alarmas_High": 418
+    },
+    {
+      "umbral": 0.35,
+      "recall_high": 0.8930987821,
+      "precision_high": 0.7337409672,
+      "f1_macro": 0.7824565176,
+      "recall_min_clase": 0.6535859269,
+      "falsas_alarmas_High": 479
+    },
+    {
+      "umbral": 0.3,
+      "recall_high": 0.9127198917,
+      "precision_high": 0.7114978903,
+      "f1_macro": 0.7748792704,
+      "recall_min_clase": 0.6229138475,
+      "falsas_alarmas_High": 547
+    },
+    {
+      "umbral": 0.25,
+      "recall_high": 0.9384303112,
+      "precision_high": 0.6897066136,
+      "f1_macro": 0.7676092312,
+      "recall_min_clase": 0.5899864682,
+      "falsas_alarmas_High": 624
+    },
+    {
+      "umbral": 0.2,
+      "recall_high": 0.9560216509,
+      "precision_high": 0.6569037657,
+      "f1_macro": 0.7512417178,
+      "recall_min_clase": 0.5403698692,
+      "falsas_alarmas_High": 738
+    }
+  ],
+  "importancia": {
+    "Psych_Distress_Index": 0.31561761269822547,
+    "Anxiety_Score": 0.033846091141097455,
+    "Emotional_Stability": 0.024394259515994426,
+    "Depression_Score": 0.020949929230490476,
+    "Mood_Score": 0.008888212977817575,
+    "Therapy_Attendance_Yes": 0.004550109652151339,
+    "Remote_Work_Yes": 0.0034840715713149915,
+    "Employment_Status_Self-Employed": 0.003032208927690516,
+    "Work_Hours_Per_Week": 0.0022383863373646915,
+    "Remote_Work_Hybrid": 0.0021445487646363226
+  },
+  "equidad_genero": [
+    {
+      "grupo": "Female",
+      "n": 2524,
+      "f1_macro": 0.7924167364,
+      "recall_high": 0.8228346457
+    },
+    {
+      "grupo": "Male",
+      "n": 2471,
+      "f1_macro": 0.7919982595,
+      "recall_high": 0.8561946903
+    },
+    {
+      "grupo": "Other",
+      "n": 2505,
+      "f1_macro": 0.7965464189,
+      "recall_high": 0.8455598456
+    }
+  ],
+  "equidad_edad": [
+    {
+      "grupo": "18-25",
+      "n": 1268,
+      "f1_macro": 0.795197441,
+      "recall_high": 0.8326693227
+    },
+    {
+      "grupo": "26-35",
+      "n": 1524,
+      "f1_macro": 0.7939970951,
+      "recall_high": 0.847826087
+    },
+    {
+      "grupo": "36-45",
+      "n": 1591,
+      "f1_macro": 0.7973875094,
+      "recall_high": 0.8206896552
+    },
+    {
+      "grupo": "46-55",
+      "n": 1562,
+      "f1_macro": 0.7890469308,
+      "recall_high": 0.8429487179
+    },
+    {
+      "grupo": "56-65",
+      "n": 1520,
+      "f1_macro": 0.7951856403,
+      "recall_high": 0.8633333333
+    }
+  ],
+  "fecha": "2026-11-28T15:40:13"
+}
