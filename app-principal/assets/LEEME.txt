@@ -1,0 +1,1 @@
+Para mostrar el logo de la universidad en el menú lateral, guarde aquí una imagen llamada logo.png (la app la detecta sola).
